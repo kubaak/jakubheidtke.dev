@@ -5,7 +5,7 @@ export interface ProjectLink {
 
 export type ProjectSlug =
   | "plainlysmart"
-  | "hostomat"
+  | "hostbot"
   | "personal-portfolio"
   | "tubester"
   | "i18n-process-tools"
@@ -56,13 +56,32 @@ export const projects: Project[] = [
     type: "personal",
   },
   {
-    slug: "hostomat",
-    tags: ["NestJS", "Node.js", "TypeScript", "MongoDB", "Mongoose", "Jest"],
+    slug: "hostbot",
+    tags: [
+      "NestJS",
+      "Node.js",
+      "TypeScript",
+      "MongoDB",
+      "Mongoose",
+      "React",
+      "Vite",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+      "Tailwind CSS",
+      "Jest",
+      "Vitest",
+      "Docker",
+    ],
     featured: true,
     links: [
       {
+        type: "website",
+        href: "https://hostbot.cz",
+      },
+      {
         type: "github",
-        href: "https://github.com/kubaak/hostomat-api",
+        href: "https://github.com/kubaak/hostbot",
       },
     ],
     type: "personal",
