@@ -63,32 +63,36 @@
         "name": "PlainlySmart"
       },
       "hostbot": {
-        "description": "NestJS API for accommodation providers to manage bookings and collect guest registration details through secure, shareable links",
+        "description": "Full-stack app for accommodation providers to manage bookings and collect guest registration details through secure, shareable links, built with a NestJS API and a React frontend",
         "details": {
-          "overview": "Hostbot is a backend application for accommodation providers that manages accommodations and bookings while simplifying guest registration through secure, shareable registration links. It separates host-facing administration from guest-facing registration flows and is designed as a foundation for automating accommodation reporting workflows.",
+          "overview": "Hostbot is a full-stack application for accommodation providers that manages accommodations and bookings while simplifying guest registration through secure, shareable registration links. A NestJS API and a React single-page application separate host-facing administration from guest-facing registration flows, and the project is designed as a foundation for automating accommodation reporting workflows.",
           "role": [
-            "Designed and developed the application architecture and REST API with NestJS and TypeScript.",
-            "Implemented domain workflows for hosts, accommodations, bookings, coordinator sessions, guest sessions, and guest registrations.",
-            "Built MongoDB persistence with Mongoose and automated testing with Jest, including end-to-end coverage of complete registration flows."
+            "Designed and developed the application architecture, the REST API with NestJS and TypeScript, and the React frontend with Vite.",
+            "Implemented domain workflows for hosts, accommodations, bookings, coordinator access, guest links and guest registrations across the API and the frontend.",
+            "Built MongoDB persistence with Mongoose and automated testing with Jest on the backend and Vitest with React Testing Library on the frontend, including end-to-end coverage of complete registration flows."
           ],
           "architecture": [
-            "Modular NestJS REST API with TypeScript",
-            "MongoDB persistence through Mongoose repositories and domain-oriented models",
-            "Authenticated host workflows for managing accommodations and bookings",
-            "Token-based coordinator and guest sessions for secure, limited-access registration flows",
+            "Modular NestJS REST API with TypeScript, documented through Swagger/OpenAPI",
+            "MongoDB persistence through Mongoose, with bookings as aggregates that embed guest registrations",
+            "React single-page application built with Vite, TanStack Query, React Hook Form, Zod and Tailwind CSS",
+            "Frontend API types generated from the OpenAPI specification",
+            "Cookie-based host authentication with email and password or Sign in with Google",
+            "Token-based coordinator and guest links exchanged for scoped HttpOnly cookies",
             "Separation between host administration and public guest-registration endpoints",
-            "Unit and end-to-end testing with Jest against an isolated test database"
+            "Unit and end-to-end testing with Jest against an isolated test database, and component testing with Vitest and React Testing Library"
           ],
           "challenges": [
             "Designing a registration flow that allows guests to submit personal details without requiring an account while keeping access scoped and secure.",
-            "Modelling the lifecycle between bookings, coordinator sessions, guest sessions, and completed registrations without tightly coupling the individual workflows.",
+            "Modelling the lifecycle between bookings, coordinator access, guest links and completed registrations without tightly coupling the individual workflows.",
             "Keeping persistence concerns isolated from application logic while working with MongoDB and Mongoose.",
+            "Moving a shared link token into a secure browser session: the frontend reads the token from the URL fragment, removes it before the router starts and exchanges it for an HttpOnly cookie, so the token never stays in the URL or in browser storage.",
+            "Protecting guests' unsaved input: a failed save keeps the draft, and concurrent edits are detected through optimistic concurrency instead of silently overwriting each other.",
             "Testing multi-step workflows end to end, including authentication, session creation, registration completion, and database state changes."
           ],
           "results": [
-            "Built a working API foundation covering the complete flow from host onboarding and booking creation to guest registration.",
+            "Built a working full-stack application covering the complete flow from host onboarding and booking creation to guest registration.",
             "Created a secure shareable-link workflow that lets accommodation providers collect registration details directly from guests.",
-            "Established automated test coverage for critical application and persistence workflows.",
+            "Established automated test coverage for critical backend and frontend workflows.",
             "Created an extensible backend foundation for future accommodation reporting and city-tax automation."
           ]
         },

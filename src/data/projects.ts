@@ -57,7 +57,22 @@ export const projects: Project[] = [
   },
   {
     slug: "hostbot",
-    tags: ["NestJS", "Node.js", "TypeScript", "MongoDB", "Mongoose", "Jest"],
+    tags: [
+      "NestJS",
+      "Node.js",
+      "TypeScript",
+      "MongoDB",
+      "Mongoose",
+      "React",
+      "Vite",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+      "Tailwind CSS",
+      "Jest",
+      "Vitest",
+      "Docker",
+    ],
     featured: true,
     links: [
       {

@@ -63,32 +63,36 @@
         "name": "PlainlySmart"
       },
       "hostbot": {
-        "description": "NestJS API pro poskytovatele ubytování, které umožňuje spravovat rezervace a sbírat registrační údaje hostů prostřednictvím bezpečných, sdílených odkazů.",
+        "description": "Full-stack aplikace pro poskytovatele ubytování postavená na NestJS API a React frontendu, která umožňuje spravovat rezervace a sbírat registrační údaje hostů prostřednictvím bezpečných, sdílených odkazů.",
         "details": {
-          "overview": "Hostbot je backend aplikace pro poskytovatele ubytování, která spravuje ubytovací zařízení a rezervace a zároveň zjednodušuje registraci hostů pomocí bezpečných, sdílených registračních odkazů. Odděluje administraci pro hostitele od registračních workflow pro hosty a slouží jako základ pro automatizaci reportingu ubytovaných hostů.",
+          "overview": "Hostbot je full-stack aplikace pro poskytovatele ubytování, která spravuje ubytovací zařízení a rezervace a zároveň zjednodušuje registraci hostů pomocí bezpečných, sdílených registračních odkazů. NestJS API a React single-page aplikace oddělují administraci pro hostitele od registračních workflow pro hosty a projekt slouží jako základ pro automatizaci reportingu ubytovaných hostů.",
           "role": [
-            "Navrhl a vyvinul jsem architekturu aplikace a REST API v NestJS a TypeScriptu.",
-            "Implementoval jsem domain workflows pro hostitele, ubytovací zařízení, rezervace, coordinator sessions, guest sessions a registrace hostů.",
-            "Vybudoval jsem persistence layer nad MongoDB pomocí Mongoose a automatizované testy v Jestu, včetně end-to-end pokrytí kompletních registračních flow."
+            "Navrhl a vyvinul jsem architekturu aplikace, REST API v NestJS a TypeScriptu a React frontend nad Vite.",
+            "Implementoval jsem domain workflows pro hostitele, ubytovací zařízení, rezervace, přístup koordinátora, odkazy pro hosty a registrace hostů napříč API i frontendem.",
+            "Vybudoval jsem persistence layer nad MongoDB pomocí Mongoose a automatizované testy v Jestu na backendu a ve Vitestu s React Testing Library na frontendu, včetně end-to-end pokrytí kompletních registračních flow."
           ],
           "architecture": [
-            "Modulární NestJS REST API v TypeScriptu",
-            "MongoDB persistence přes Mongoose repositories a domain-oriented modely",
-            "Autentizované workflow pro správu ubytovacích zařízení a rezervací",
-            "Token-based coordinator a guest sessions pro bezpečné registrační flow s omezeným přístupem",
+            "Modulární NestJS REST API v TypeScriptu zdokumentované přes Swagger/OpenAPI",
+            "MongoDB persistence přes Mongoose, kde rezervace jako agregáty obsahují embedded registrace hostů",
+            "React single-page aplikace postavená na Vite, TanStack Query, React Hook Form, Zod a Tailwind CSS",
+            "TypeScript typy API pro frontend generované z OpenAPI specifikace",
+            "Autentizace hostitele přes cookies s přihlášením e-mailem a heslem nebo přes Google",
+            "Odkazy pro koordinátora a hosty s tokeny, které se vyměňují za HttpOnly cookies s omezeným rozsahem",
             "Oddělení administrace hostitele od veřejných guest-registration endpointů",
-            "Unit a end-to-end testy v Jestu nad izolovanou testovací databází"
+            "Unit a end-to-end testy v Jestu nad izolovanou testovací databází a testy komponent ve Vitestu s React Testing Library"
           ],
           "challenges": [
             "Navrhnout registrační flow, které hostům umožní odeslat osobní údaje bez nutnosti účtu a zároveň zachová správně omezený a bezpečný přístup.",
-            "Namodelovat lifecycle mezi rezervacemi, coordinator sessions, guest sessions a dokončenými registracemi bez těsného provázání jednotlivých workflow.",
+            "Namodelovat lifecycle mezi rezervacemi, přístupem koordinátora, odkazy pro hosty a dokončenými registracemi bez těsného provázání jednotlivých workflow.",
             "Udržet persistence layer oddělenou od aplikační logiky při práci s MongoDB a Mongoose.",
+            "Bezpečně převést token ze sdíleného odkazu na session v prohlížeči: frontend přečte token z fragmentu URL, odstraní ho ještě před startem routeru a vymění ho za HttpOnly cookie, takže token nezůstává v URL ani v úložišti prohlížeče.",
+            "Chránit rozpracované údaje hostů: při neúspěšném uložení zůstane draft zachovaný a souběžné úpravy se díky optimistic concurrency odhalí místo toho, aby se navzájem tiše přepsaly.",
             "Testovat vícekrokové workflow end-to-end, včetně autentizace, vytvoření session, dokončení registrace a změn stavu databáze."
           ],
           "results": [
-            "Vybudoval jsem funkční základ API pokrývající celý flow od onboardingu hostitele a vytvoření rezervace až po registraci hosta.",
+            "Vybudoval jsem funkční full-stack aplikaci pokrývající celý flow od onboardingu hostitele a vytvoření rezervace až po registraci hosta.",
             "Vytvořil jsem bezpečný workflow se sdílenými odkazy, přes který mohou poskytovatelé ubytování sbírat registrační údaje přímo od hostů.",
-            "Zavedl jsem automatizované test coverage pro kritické aplikační a persistence workflow.",
+            "Zavedl jsem automatizované test coverage pro kritické backendové i frontendové workflow.",
             "Vytvořil jsem rozšiřitelný backend základ pro budoucí automatizaci reportingu ubytovaných hostů a místních poplatků."
           ]
         },
