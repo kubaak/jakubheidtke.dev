@@ -62,10 +62,10 @@
         },
         "name": "PlainlySmart"
       },
-      "hostomat": {
+      "hostbot": {
         "description": "NestJS API pro poskytovatele ubytování, které umožňuje spravovat rezervace a sbírat registrační údaje hostů prostřednictvím bezpečných, sdílených odkazů.",
         "details": {
-          "overview": "Hostomat je backend aplikace pro poskytovatele ubytování, která spravuje ubytovací zařízení a rezervace a zároveň zjednodušuje registraci hostů pomocí bezpečných, sdílených registračních odkazů. Odděluje administraci pro hostitele od registračních workflow pro hosty a slouží jako základ pro automatizaci reportingu ubytovaných hostů.",
+          "overview": "Hostbot je backend aplikace pro poskytovatele ubytování, která spravuje ubytovací zařízení a rezervace a zároveň zjednodušuje registraci hostů pomocí bezpečných, sdílených registračních odkazů. Odděluje administraci pro hostitele od registračních workflow pro hosty a slouží jako základ pro automatizaci reportingu ubytovaných hostů.",
           "role": [
             "Navrhl a vyvinul jsem architekturu aplikace a REST API v NestJS a TypeScriptu.",
             "Implementoval jsem domain workflows pro hostitele, ubytovací zařízení, rezervace, coordinator sessions, guest sessions a registrace hostů.",
@@ -93,9 +93,10 @@
           ]
         },
         "links": {
+          "website": "Website",
           "github": "GitHub"
         },
-        "name": "Hostomat"
+        "name": "Hostbot"
       },
       "personal-portfolio": {
         "name": "Osobní portfolio",

@@ -62,10 +62,10 @@
         },
         "name": "PlainlySmart"
       },
-      "hostomat": {
+      "hostbot": {
         "description": "NestJS API for accommodation providers to manage bookings and collect guest registration details through secure, shareable links",
         "details": {
-          "overview": "Hostomat is a backend application for accommodation providers that manages accommodations and bookings while simplifying guest registration through secure, shareable registration links. It separates host-facing administration from guest-facing registration flows and is designed as a foundation for automating accommodation reporting workflows.",
+          "overview": "Hostbot is a backend application for accommodation providers that manages accommodations and bookings while simplifying guest registration through secure, shareable registration links. It separates host-facing administration from guest-facing registration flows and is designed as a foundation for automating accommodation reporting workflows.",
           "role": [
             "Designed and developed the application architecture and REST API with NestJS and TypeScript.",
             "Implemented domain workflows for hosts, accommodations, bookings, coordinator sessions, guest sessions, and guest registrations.",
@@ -93,9 +93,10 @@
           ]
         },
         "links": {
+          "website": "Website",
           "github": "GitHub"
         },
-        "name": "Hostomat"
+        "name": "Hostbot"
       },
       "personal-portfolio": {
         "description": "Bilingual portfolio built with Next.js, combining detailed project stories with static hosting, language-aware navigation and persistent theme preferences",
